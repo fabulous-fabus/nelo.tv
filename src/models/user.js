@@ -1,12 +1,5 @@
-// Import PrismaClient from the generated location
-let prisma;
-try {
-  const { PrismaClient } = require('@prisma/client');
-  prisma = new PrismaClient();
-} catch (e) {
-  // Fallback if Prisma client isn't properly generated yet
-  console.warn('PrismaClient not available, using direct DB access');
-}
+// Import centralized PrismaClient instance
+const prisma = require('../config/prisma');
 
 const UserModel = {
   /**

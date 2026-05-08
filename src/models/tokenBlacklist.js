@@ -1,6 +1,5 @@
-const { PrismaClient } = require('@prisma/client');
-
-const prisma = new PrismaClient();
+// Import centralized PrismaClient instance
+const prisma = require('../config/prisma');
 
 const TokenBlacklistModel = {
   /**
