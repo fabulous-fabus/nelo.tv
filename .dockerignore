@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log
+*.log
+
+# Version control
+.git
+.gitignore
+
+# Environment variables
+.env
+.env.*
+
+# IDE and editor files
+.idea/
+.vscode/
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+coverage/
+
+# Tests
+tests/
+test/
+*.test.js
+*.spec.js
+jest.config.js
+
+# Documentation
+docs/
+README.md
+
+# Docker-related files
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+# Other
+.editorconfig
+.eslintrc*
+.prettierrc*
+.gitattributes

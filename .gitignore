@@ -51,8 +51,7 @@ ehthumbs.db
 prisma/*.db
 prisma/*.db-journal
 
-# Docker
-.dockerignore
+# Docker (track .dockerignore for production builds, ignore container artifacts)
 
 # Misc
 tmp/
