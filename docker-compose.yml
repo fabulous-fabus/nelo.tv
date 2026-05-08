@@ -47,8 +47,8 @@ services:
       PORT: 3000
       DATABASE_URL: postgresql://nelo_user:nelo_password@postgres:5432/nelo_db
       REDIS_URL: redis://redis:6379
-      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_change_in_production}
-      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-your_encryption_key_32_bytes_long}
+      JWT_SECRET: ${JWT_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
