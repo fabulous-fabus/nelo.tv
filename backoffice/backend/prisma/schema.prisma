@@ -44,6 +44,7 @@ model VendorSettings {
   updatedAt           DateTime @updatedAt
   vendor              Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
   @@map("vendor_settings")
+  @@index([vendorId])
   @@schema("backoffice")
 }
 
@@ -99,6 +100,7 @@ model Subscription {
   @@index([clientId])
   @@index([status])
   @@index([expirationDate])
+  @@index([vendorId, status])
   @@map("subscriptions")
   @@schema("backoffice")
 }

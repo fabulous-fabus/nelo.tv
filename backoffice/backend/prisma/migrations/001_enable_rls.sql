@@ -34,3 +34,8 @@ CREATE POLICY audit_logs_vendor_isolation ON backoffice.audit_logs
 CREATE POLICY vendor_settings_isolation ON backoffice.vendor_settings
   FOR ALL
   USING (vendorId = current_setting('app.settings.current_vendor_id')::TEXT);
+
+-- IpBlock is global (not vendor-scoped) but still needs RLS for consistency
+CREATE POLICY ip_block_public ON backoffice.ip_blocks
+  FOR ALL
+  USING (true);
