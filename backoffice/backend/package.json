@@ -1,0 +1,55 @@
+{
+  "name": "nelo-tv-backoffice-api",
+  "version": "1.0.0",
+  "description": "Nelo TV Back-office API - Admin dashboard backend",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "migrate": "prisma migrate deploy",
+    "migrate:dev": "prisma migrate dev",
+    "seed": "node prisma/seed.js",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "streaming",
+    "api",
+    "backoffice",
+    "admin"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^5.7.1",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.0",
+    "nanoid": "^4.0.2",
+    "nodemailer": "^6.9.7",
+    "node-cron": "^3.0.2",
+    "pg": "^8.20.0",
+    "qrcode": "^1.5.3",
+    "redis": "^4.6.12",
+    "speakeasy": "^2.0.0",
+    "twilio": "^3.105.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "prisma": "^5.22.0",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  }
+}
