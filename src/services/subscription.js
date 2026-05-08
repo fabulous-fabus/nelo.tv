@@ -22,7 +22,7 @@ const SubscriptionService = {
     const daysUntilExpiration = Math.ceil((expirationDate - now) / (1000 * 60 * 60 * 24));
 
     // Define alert thresholds based on subscription duration
-    const subscriptionDays = subscription.subscriptionDays || 30;
+    const subscriptionDays = subscription.durationDays || 30;
     let threshold = null;
 
     if (subscriptionDays <= 30) {
@@ -86,7 +86,7 @@ const SubscriptionService = {
       // Check if subscription is active and expired
       if (subscription.isActive && now >= expirationDate) {
         // Calculate new expiration date by adding subscription days
-        const subscriptionDays = subscription.subscriptionDays || 30;
+        const subscriptionDays = subscription.durationDays || 30;
         const newExpirationDate = new Date(expirationDate + (subscriptionDays * 24 * 60 * 60 * 1000));
 
         // Update subscription in database
