@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("BACKOFFICE_DATABASE_URL")
+  schemas  = ["backoffice"]
+}
+
+model Vendor {
+  id              String          @id @default(cuid())
+  email           String          @unique
+  passwordHash    String
+  brandName       String
+  logoUrl         String?
+  xtreamUrlEnc    String?
+  totpSecretEnc   String?
+  isTotpEnabled   Boolean         @default(false)
+  isActive        Boolean         @default(true)
+  smsTemplates    Json?
+  emailTemplates  Json?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  clients         Client[]
+  auditLogs       AuditLog[]
+  settings        VendorSettings?
+  @@map("vendors")
+  @@schema("backoffice")
+}
+
+model VendorSettings {
+  id                  String   @id @default(cuid())
+  vendorId            String   @unique
+  sessionTimeoutSecs  Int      @default(28800)
+  twilioAccountSid    String?
+  twilioAuthTokenEnc  String?
+  twilioFromNumber    String?
+  smtpHostEnc         String?
+  smtpPortEnc         String?
+  smtpUserEnc         String?
+  smtpPassEnc         String?
+  updatedAt           DateTime @updatedAt
+  vendor              Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  @@map("vendor_settings")
+  @@schema("backoffice")
+}
+
+model Client {
+  id            String         @id @default(cuid())
+  vendorId      String
+  firstName     String
+  lastName      String
+  email         String?
+  phone         String?
+  notes         String?        @db.Text
+  isArchived    Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  vendor        Vendor         @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  subscriptions Subscription[]
+  @@index([vendorId])
+  @@map("clients")
+  @@schema("backoffice")
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRING_SOON
+  EXPIRED
+  SUSPENDED
+  UNPAID
+  ARCHIVED
+  @@schema("backoffice")
+}
+
+model Subscription {
+  id              String             @id @default(cuid())
+  vendorId        String
+  clientId        String
+  bridgeUserId    String             @unique
+  xtreamUsername  String             @unique
+  xtreamPassword  String
+  durationDays    Int
+  startDate       DateTime
+  expirationDate  DateTime
+  status          SubscriptionStatus @default(ACTIVE)
+  bridgeToken     String?            @db.Text
+  lastAlertSentAt DateTime?
+  lastAlertType   String?
+  priceAmount     Decimal            @db.Decimal(10, 2)
+  currency        String             @default("EUR")
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  client          Client             @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  payments        Payment[]
+  @@index([vendorId])
+  @@index([clientId])
+  @@index([status])
+  @@index([expirationDate])
+  @@map("subscriptions")
+  @@schema("backoffice")
+}
+
+enum PaymentStatus {
+  PAID
+  UNPAID
+  REFUNDED
+  @@schema("backoffice")
+}
+
+model Payment {
+  id             String         @id @default(cuid())
+  vendorId       String
+  subscriptionId String
+  amount         Decimal        @db.Decimal(10, 2)
+  currency       String         @default("EUR")
+  status         PaymentStatus  @default(UNPAID)
+  method         String?
+  paidAt         DateTime?
+  notes          String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  subscription   Subscription   @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  @@index([vendorId])
+  @@index([subscriptionId])
+  @@map("payments")
+  @@schema("backoffice")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  vendorId   String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+  vendor     Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  @@index([vendorId])
+  @@index([createdAt])
+  @@map("audit_logs")
+  @@schema("backoffice")
+}
+
+model IpBlock {
+  id         String    @id @default(cuid())
+  ip         String    @unique
+  attempts   Int       @default(0)
+  blockedAt  DateTime?
+  unblockAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  @@map("ip_blocks")
+  @@schema("backoffice")
+}
