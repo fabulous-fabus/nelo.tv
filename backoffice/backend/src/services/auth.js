@@ -4,7 +4,15 @@ const redis = require('../config/redis');
 const { prisma } = require('../config/prisma');
 const logger = require('../utils/logger');
 
+// Session constants
 const SESSION_TIMEOUT = parseInt(process.env.SESSION_TIMEOUT_SECS || '28800');
+const ACCESS_TOKEN_EXPIRY = '8h';
+const REFRESH_TOKEN_EXPIRY = '16h';
+const PENDING_SESSION_TTL = 120; // 2 minutes
+const CSRF_TOKEN_LENGTH = 32;
+const COOKIE_MAX_AGE_ACCESS = 8 * 60 * 60 * 1000; // 8 hours
+const COOKIE_MAX_AGE_REFRESH = 16 * 60 * 60 * 1000; // 16 hours
+const COOKIE_MAX_AGE_PENDING = 2 * 60 * 1000; // 2 minutes
 
 const issueSession = async (res, vendor) => {
   try {
@@ -12,13 +20,13 @@ const issueSession = async (res, vendor) => {
     const accessToken = jwt.sign(
       { vendorId: vendor.id, type: 'access' },
       process.env.BACKOFFICE_JWT_SECRET,
-      { expiresIn: '8h' }
+      { expiresIn: ACCESS_TOKEN_EXPIRY }
     );
 
     const refreshToken = jwt.sign(
       { vendorId: vendor.id, type: 'refresh' },
       process.env.BACKOFFICE_JWT_SECRET,
-      { expiresIn: '16h' }
+      { expiresIn: REFRESH_TOKEN_EXPIRY }
     );
 
     // Store session in Redis with TTL
@@ -34,28 +42,28 @@ const issueSession = async (res, vendor) => {
     );
 
     // Generate CSRF token
-    const csrfToken = nanoid(32);
+    const csrfToken = nanoid(CSRF_TOKEN_LENGTH);
 
     // Set cookies
     res.cookie('access_token', accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 8 * 60 * 60 * 1000,
+      maxAge: COOKIE_MAX_AGE_ACCESS,
     });
 
     res.cookie('refresh_token', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 16 * 60 * 60 * 1000,
+      maxAge: COOKIE_MAX_AGE_REFRESH,
     });
 
     res.cookie('csrf_token', csrfToken, {
       httpOnly: false,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 8 * 60 * 60 * 1000,
+      maxAge: COOKIE_MAX_AGE_ACCESS,
     });
 
     res.cookie('session_id', sessionId, {
@@ -112,7 +120,7 @@ const issuePendingSession = async (res, vendorId) => {
 
     await redis.setEx(
       `bo:pending:${pendingToken}`,
-      120, // 2 minutes
+      PENDING_SESSION_TTL,
       JSON.stringify(pendingData)
     );
 
@@ -120,7 +128,7 @@ const issuePendingSession = async (res, vendorId) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 2 * 60 * 1000,
+      maxAge: COOKIE_MAX_AGE_PENDING,
     });
 
     logger.info('Pending session issued', { vendorId });
