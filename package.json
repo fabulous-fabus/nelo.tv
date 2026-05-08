@@ -33,7 +33,8 @@
     "jsonwebtoken": "^9.0.0",
     "pg": "^8.20.0",
     "redis": "^4.6.12",
-    "winston": "^3.11.0"
+    "winston": "^3.11.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "jest": "^29.7.0",

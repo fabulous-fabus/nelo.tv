@@ -2,11 +2,12 @@
  * ApiError class - Custom error class for API exceptions
  */
 class ApiError extends Error {
-  constructor(statusCode, code, message) {
+  constructor(statusCode, code, message, details = {}) {
     super(message);
     this.statusCode = statusCode;
     this.code = code;
     this.message = message;
+    this.details = { code, message, ...details };
     this.name = 'ApiError';
 
     // Capture stack trace for debugging
@@ -64,6 +65,28 @@ const Errors = {
     500,
     'INTERNAL_ERROR',
     'Internal server error'
+  ),
+
+  // Factory functions for dynamic errors
+  BAD_REQUEST: (details = {}) => new ApiError(
+    400,
+    'BAD_REQUEST',
+    'Bad request',
+    details
+  ),
+
+  NOT_FOUND: (details = {}) => new ApiError(
+    404,
+    'NOT_FOUND',
+    'Resource not found',
+    details
+  ),
+
+  CSRF_ERROR: (details = {}) => new ApiError(
+    403,
+    'CSRF_ERROR',
+    'CSRF token validation failed',
+    details
   ),
 };
 
