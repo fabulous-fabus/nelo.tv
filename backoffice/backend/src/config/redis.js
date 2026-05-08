@@ -16,4 +16,11 @@ client.on('connect', () => {
   logger.info('Redis client connected');
 });
 
-module.exports = client;
+const connect = async () => {
+  if (!client.isOpen) {
+    await client.connect();
+  }
+  return client;
+};
+
+module.exports = { client, connect };

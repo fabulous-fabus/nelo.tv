@@ -1,4 +1,7 @@
+const path = require('path');
 const winston = require('winston');
+
+const logsDir = path.join(__dirname, '../../logs');
 
 const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || 'info',
@@ -17,6 +20,8 @@ const logger = winston.createLogger({
         })
       ),
     }),
+    new winston.transports.File({ filename: path.join(logsDir, 'error.log'), level: 'error' }),
+    new winston.transports.File({ filename: path.join(logsDir, 'combined.log') }),
   ],
 });
 

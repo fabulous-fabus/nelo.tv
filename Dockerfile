@@ -20,8 +20,8 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-# Install runtime dependencies (dumb-init for signal handling, curl for health checks)
-RUN apk add --no-cache dumb-init curl
+# Install runtime dependencies (dumb-init for signal handling, curl for health checks, openssl for Prisma)
+RUN apk add --no-cache dumb-init curl openssl
 
 # Copy node modules, prisma schema, and package files from builder
 COPY --from=builder /app/node_modules ./node_modules
