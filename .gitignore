@@ -57,3 +57,5 @@ prisma/*.db-journal
 # Misc
 tmp/
 temp/
+
+/generated/prisma

@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String      @id @default(cuid())
+  username          String      @unique
+  passwordHash      String
+  xtreamUrl         String      @db.Text
+  xtreamUsername    String
+  xtreamPassword    String
+  platform          String      @default("web")
+  deviceId          String?
+  subscription      Subscription?
+  tokenBlacklist    TokenBlacklist[]
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([username])
+}
+
+model Subscription {
+  id                String      @id @default(cuid())
+  userId            String      @unique
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vendorId          String?
+  durationDays      Int         @default(30)
+  startDate         DateTime    @default(now())
+  expirationDate    DateTime
+  isActive          Boolean     @default(true)
+  renewalAttempts   Int         @default(0)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([userId])
+  @@index([expirationDate])
+}
+
+model TokenBlacklist {
+  id                String      @id @default(cuid())
+  userId            String
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token             String      @db.Text
+  expiresAt         DateTime
+  createdAt         DateTime    @default(now())
+
+  @@index([userId])
+  @@index([token])
+}
