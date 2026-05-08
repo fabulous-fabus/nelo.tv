@@ -34,7 +34,12 @@ describe('Security Middleware', () => {
 
     test('should be a callable middleware function', () => {
       const req = {};
-      const res = {};
+      const res = {
+        setHeader: jest.fn(),
+        removeHeader: jest.fn(),
+        getHeader: jest.fn(),
+        getHeaderNames: jest.fn(() => []),
+      };
       const next = jest.fn();
 
       // Should not throw
@@ -234,7 +239,12 @@ describe('Security Middleware', () => {
 
     test('should support middleware chaining', () => {
       const req = {};
-      const res = { setHeader: jest.fn() };
+      const res = {
+        setHeader: jest.fn(),
+        removeHeader: jest.fn(),
+        getHeader: jest.fn(),
+        getHeaderNames: jest.fn(() => []),
+      };
       const next = jest.fn();
 
       // Should be chainable
