@@ -4,6 +4,17 @@ const jwt = require('jsonwebtoken');
 const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret_key_change_in_production';
 const JWT_ALGORITHM = process.env.JWT_ALGORITHM || 'HS256';
 
+// Validate JWT_SECRET in production
+if (process.env.NODE_ENV === 'production' && JWT_SECRET === 'your_jwt_secret_key_change_in_production') {
+  throw new Error('JWT_SECRET must be configured for production');
+}
+
+/**
+ * NOTE: This module uses a singleton pattern for JWT configuration (JWT_SECRET, JWT_ALGORITHM)
+ * with module-level variables. A full refactor to class-based design could improve testability
+ * and allow runtime configuration changes, but the current pattern is acceptable for a stable service.
+ */
+
 /**
  * Generate access and refresh tokens for a user
  * @param {string} userId - The user ID to encode in the token

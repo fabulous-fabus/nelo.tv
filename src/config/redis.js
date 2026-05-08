@@ -1,4 +1,5 @@
 const redis = require('redis');
+const logger = require('../utils/logger');
 
 // Create Redis client with configuration
 const redisClient = redis.createClient({
@@ -7,7 +8,7 @@ const redisClient = redis.createClient({
     reconnectStrategy: (retries) => {
       // Exponential backoff with max 10 retries
       if (retries > 10) {
-        console.error('Max Redis reconnection attempts reached');
+        logger.error('Max Redis reconnection attempts reached');
         return new Error('Max reconnection retries exceeded');
       }
       return Math.min(retries * 50, 500);
@@ -17,20 +18,20 @@ const redisClient = redis.createClient({
 
 // Handle error events
 redisClient.on('error', (error) => {
-  console.error('Redis Client Error:', error);
+  logger.error('Redis Client Error:', error);
 });
 
 redisClient.on('connect', () => {
-  console.log('Redis Client Connected');
+  logger.info('Redis Client Connected');
 });
 
 redisClient.on('ready', () => {
-  console.log('Redis Client Ready');
+  logger.info('Redis Client Ready');
 });
 
 // Connect to Redis
 redisClient.connect().catch((error) => {
-  console.error('Failed to connect to Redis:', error);
+  logger.error('Failed to connect to Redis:', error);
 });
 
 module.exports = redisClient;
