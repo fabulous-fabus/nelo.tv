@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: nelo_password
       POSTGRES_DB: nelo_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -24,7 +24,7 @@ services:
     image: redis:7-alpine
     container_name: nelo_redis
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -41,7 +41,7 @@ services:
       dockerfile: Dockerfile
     container_name: nelo_api
     ports:
-      - "3000:3000"
+      - "3005:3000"
     environment:
       NODE_ENV: production
       PORT: 3000

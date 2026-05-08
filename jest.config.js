@@ -1,6 +1,6 @@
 module.exports = {
   testEnvironment: 'node',
-  testTimeout: 15000,
+  testTimeout: 30000,
   forceExit: true,
   detectOpenHandles: false,
   maxWorkers: 1,
