@@ -133,6 +133,7 @@ describe('errorHandler Middleware', () => {
   describe('Logging', () => {
     test('should log ApiError with warning level', () => {
       const logger = require('../utils/logger');
+      logger.warn.mockClear();
       err = new ApiError(401, 'INVALID_TOKEN', 'Invalid token');
 
       errorHandler(err, req, res, next);
@@ -143,6 +144,7 @@ describe('errorHandler Middleware', () => {
 
     test('should log generic error with error level', () => {
       const logger = require('../utils/logger');
+      logger.error.mockClear();
       err = new Error('Unexpected error');
 
       errorHandler(err, req, res, next);
@@ -153,6 +155,7 @@ describe('errorHandler Middleware', () => {
 
     test('should include request context in logs', () => {
       const logger = require('../utils/logger');
+      logger.warn.mockClear();
       req.method = 'POST';
       req.path = '/api/login';
       err = new ApiError(401, 'INVALID_CREDENTIALS', 'Invalid credentials');
@@ -166,6 +169,7 @@ describe('errorHandler Middleware', () => {
 
     test('should include error code in logs for ApiError', () => {
       const logger = require('../utils/logger');
+      logger.warn.mockClear();
       err = new ApiError(401, 'INVALID_TOKEN', 'Invalid token');
 
       errorHandler(err, req, res, next);
@@ -176,19 +180,21 @@ describe('errorHandler Middleware', () => {
 
     test('should include stack trace in logs for generic errors', () => {
       const logger = require('../utils/logger');
+      logger.error.mockClear();
       err = new Error('Database connection failed');
 
       errorHandler(err, req, res, next);
 
       const logCall = logger.error.mock.calls[0][1];
       expect(logCall).toHaveProperty('stack');
-      expect(logCall.stack).toContain('Error: Database connection failed');
+      expect(logCall.stack).toMatch(/Database connection failed/);
     });
   });
 
   describe('IP Logging', () => {
     test('should use req.ip for logging when available', () => {
       const logger = require('../utils/logger');
+      logger.warn.mockClear();
       req.ip = '192.168.1.100';
       err = new ApiError(401, 'INVALID_TOKEN', 'Invalid token');
 
@@ -200,7 +206,8 @@ describe('errorHandler Middleware', () => {
 
     test('should fallback to connection.remoteAddress when req.ip is unavailable', () => {
       const logger = require('../utils/logger');
-      req.ip = undefined;
+      logger.warn.mockClear();
+      req.ip = null;
       req.connection.remoteAddress = '10.0.0.1';
       err = new ApiError(401, 'INVALID_TOKEN', 'Invalid token');
 

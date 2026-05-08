@@ -33,14 +33,13 @@ const helmetMiddleware = helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'"],
       imgSrc: ["'self'", 'data:', 'https:'],
       connectSrc: ["'self'"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
       frameSrc: ["'none'"],
-      upgradeInsecureRequests: true,
     },
   },
   // X-Frame-Options - prevent clickjacking
@@ -82,13 +81,28 @@ const corsMiddleware = cors({
 });
 
 /**
+ * Helper to parse rate limit config safely
+ */
+const getRateLimitConfig = () => {
+  const windowMs = parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10);
+  const max = parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100', 10);
+
+  return {
+    windowMs: isNaN(windowMs) ? 900000 : windowMs,
+    max: isNaN(max) ? 100 : max,
+  };
+};
+
+const { windowMs, max } = getRateLimitConfig();
+
+/**
  * Rate Limiting Middleware
  * Limits requests per IP: default 100 requests per 15 minutes
  * Configurable via RATE_LIMIT_MAX_REQUESTS and RATE_LIMIT_WINDOW_MS
  */
 const rateLimitMiddleware = rateLimit({
-  windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10), // 15 minutes
-  max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100', 10), // max requests per window
+  windowMs, // 15 minutes default
+  max, // max requests per window
   message: {
     code: 'RATE_LIMIT_EXCEEDED',
     message: 'Too many requests, please try again later',

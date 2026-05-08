@@ -1,11 +1,11 @@
-const { securityMiddleware, helmetMiddleware, corsMiddleware, rateLimitMiddleware, bruteForceMiddleware } = require('./security');
-
 jest.mock('../config/redis');
 jest.mock('../utils/logger', () => ({
   warn: jest.fn(),
   error: jest.fn(),
   info: jest.fn(),
 }));
+
+const { securityMiddleware, helmetMiddleware, corsMiddleware, rateLimitMiddleware, bruteForceMiddleware } = require('./security');
 
 describe('Security Middleware', () => {
   describe('securityMiddleware Array', () => {
