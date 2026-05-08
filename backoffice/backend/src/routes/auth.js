@@ -5,6 +5,7 @@ const { z } = require('zod');
 const { prisma } = require('../config/prisma');
 const { verifyAuth } = require('../middleware/auth');
 const { bruteForceGuard, resetAttempts } = require('../middleware/bruteForce');
+const { verifyCsrf } = require('../middleware/csrf');
 const { Errors } = require('../utils/errors');
 const { issueSession, revokeSession, issuePendingSession } = require('../services/auth');
 const { generateSecret, verifyToken } = require('../services/totp');
@@ -169,7 +170,6 @@ router.post('/2fa/setup', verifyAuth, async (req, res) => {
     const secretEnc = crypto.encryptToString(secret);
 
     res.json({
-      secret,
       qrDataUrl,
       message: 'Scan QR code with authenticator app',
     });
@@ -230,7 +230,7 @@ router.post('/2fa/enable', verifyAuth, async (req, res) => {
 });
 
 // POST /auth/logout
-router.post('/logout', verifyAuth, async (req, res) => {
+router.post('/logout', verifyAuth, verifyCsrf, async (req, res) => {
   try {
     await revokeSession(req, res);
     res.json({ message: 'Logged out successfully' });
