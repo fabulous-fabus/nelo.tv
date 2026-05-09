@@ -89,11 +89,18 @@ async function sendEmail(email, subject, html, vendorSettings) {
       return { success: false, reason: 'decryption_failed' };
     }
 
+    // Validate SMTP port
+    const smtpPortNum = parseInt(smtpPort);
+    if (isNaN(smtpPortNum) || smtpPortNum < 1 || smtpPortNum > 65535) {
+      logger.error('Invalid SMTP port configuration', { vendorId: vendorSettings.vendorId, port: smtpPort });
+      return { success: false, reason: 'invalid_port' };
+    }
+
     // Create Nodemailer transporter
     const transporter = nodemailer.createTransport({
       host: smtpHost,
-      port: parseInt(smtpPort),
-      secure: parseInt(smtpPort) === 465,
+      port: smtpPortNum,
+      secure: smtpPortNum === 465,
       auth: {
         user: smtpUser,
         pass: smtpPass,
@@ -109,13 +116,13 @@ async function sendEmail(email, subject, html, vendorSettings) {
       html,
     });
 
-    logger.info('Email sent successfully', { vendorId: vendorSettings.vendorId, messageId: response.messageId, email });
+    logger.info('Email sent successfully', { vendorId: vendorSettings.vendorId, messageId: response.messageId, email: maskEmail(email) });
     return { success: true, messageId: response.messageId };
   } catch (error) {
     logger.error('Email send failed', {
       error: error.message,
       vendorId: vendorSettings.vendorId,
-      email,
+      email: maskEmail(email),
     });
     return { success: false, reason: 'send_failed' };
   }
@@ -129,6 +136,17 @@ async function sendEmail(email, subject, html, vendorSettings) {
 function maskPhone(phone) {
   if (!phone || phone.length < 4) return '****';
   return '*'.repeat(phone.length - 4) + phone.slice(-4);
+}
+
+/**
+ * Mask email address for logging
+ * @param {string} email - Email address to mask
+ * @returns {string} Masked email address
+ */
+function maskEmail(email) {
+  if (!email || !email.includes('@')) return '***@***';
+  const [local, domain] = email.split('@');
+  return local.slice(0, 2) + '***@' + domain;
 }
 
 module.exports = {
