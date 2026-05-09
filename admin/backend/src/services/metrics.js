@@ -40,7 +40,7 @@ async function computeMRR() {
   });
 
   const mrr = subs.reduce((sum, sub) => {
-    return sum + parseFloat(sub.plan.priceMonthly || 0);
+    return sum + parseFloat(sub.plan?.priceMonthly || 0);
   }, 0);
 
   const result = { mrr: parseFloat(mrr.toFixed(2)), currency: 'EUR' };
