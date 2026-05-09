@@ -6,68 +6,71 @@ struct WelcomeView: View {
     enum WelcomeButton { case simple, libre }
 
     var body: some View {
-        ZStack {
-            Color(red: 0.059, green: 0.059, blue: 0.059).ignoresSafeArea()
+        NavigationView {
+            ZStack {
+                Color(red: 0.059, green: 0.059, blue: 0.059).ignoresSafeArea()
 
-            // Background gradient
-            RadialGradient(
-                colors: [Color.accentColor.opacity(0.15), .clear],
-                center: .center,
-                startRadius: 100,
-                endRadius: 600
-            ).ignoresSafeArea()
+                RadialGradient(
+                    colors: [Color.accentColor.opacity(0.15), .clear],
+                    center: .center,
+                    startRadius: 100,
+                    endRadius: 600
+                ).ignoresSafeArea()
 
-            HStack(spacing: 120) {
-                // Left — branding
-                VStack(alignment: .leading, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("nelo")
-                            .font(.system(size: 96, weight: .black, design: .rounded))
-                            .foregroundColor(.white)
-                        + Text(".tv")
-                            .font(.system(size: 96, weight: .black, design: .rounded))
-                            .foregroundColor(.accentColor)
+                HStack(spacing: 120) {
+                    // Left — branding
+                    VStack(alignment: .leading, spacing: 24) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("nelo")
+                                .font(.system(size: 96, weight: .black, design: .rounded))
+                                .foregroundColor(.white)
+                            + Text(".tv")
+                                .font(.system(size: 96, weight: .black, design: .rounded))
+                                .foregroundColor(.accentColor)
+                        }
+                        Text("Votre TV. Partout.")
+                            .font(.title2)
+                            .foregroundColor(.gray)
+                            .padding(.top, 8)
+
+                        Spacer().frame(height: 40)
+
+                        VStack(alignment: .leading, spacing: 12) {
+                            FeatureRow(icon: "checkmark.shield", text: "Accès sécurisé")
+                            FeatureRow(icon: "4k.tv", text: "Qualité 4K optimisée")
+                            FeatureRow(icon: "person.2.fill", text: "Multi-profils")
+                            FeatureRow(icon: "tv.fill", text: "Navigation Siri Remote")
+                        }
                     }
-                    Text("Votre TV. Partout.")
-                        .font(.title2)
-                        .foregroundColor(.gray)
-                        .padding(.top, 8)
+                    .frame(maxWidth: 600)
 
-                    Spacer().frame(height: 40)
-
-                    VStack(alignment: .leading, spacing: 12) {
-                        FeatureRow(icon: "checkmark.shield", text: "Accès sécurisé")
-                        FeatureRow(icon: "4k.tv", text: "Qualité 4K optimisée")
-                        FeatureRow(icon: "person.2.fill", text: "Multi-profils")
-                        FeatureRow(icon: "tv.fill", text: "Navigation Siri Remote")
+                    // Right — buttons
+                    VStack(spacing: 32) {
+                        Spacer()
+                        ModeButton(
+                            title: "Se connecter",
+                            subtitle: "Via votre revendeur Nelo.tv",
+                            icon: "person.fill.checkmark",
+                            isPrimary: true,
+                            destination: AnyView(LoginSimpleView())
+                        )
+                        ModeButton(
+                            title: "Mode Libre",
+                            subtitle: "Ajouter un lien M3U",
+                            icon: "link",
+                            isPrimary: false,
+                            destination: AnyView(LoginLibreView())
+                        )
+                        Spacer()
                     }
+                    .frame(maxWidth: 520)
                 }
-                .frame(maxWidth: 600)
-
-                // Right — buttons
-                VStack(spacing: 32) {
-                    Spacer()
-                    ModeButton(
-                        title: "Se connecter",
-                        subtitle: "Via votre revendeur Nelo.tv",
-                        icon: "person.fill.checkmark",
-                        isPrimary: true,
-                        destination: AnyView(LoginSimpleView())
-                    )
-                    ModeButton(
-                        title: "Mode Libre",
-                        subtitle: "Ajouter un lien M3U",
-                        icon: "link",
-                        isPrimary: false,
-                        destination: AnyView(LoginLibreView())
-                    )
-                    Spacer()
-                }
-                .frame(maxWidth: 520)
+                .padding(.horizontal, 120)
             }
-            .padding(.horizontal, 120)
+            .navigationBarHidden(true)
+            .preferredColorScheme(.dark)
         }
-        .preferredColorScheme(.dark)
+        .navigationViewStyle(.stack)
     }
 }
 
