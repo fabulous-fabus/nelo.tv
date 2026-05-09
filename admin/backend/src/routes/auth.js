@@ -7,7 +7,6 @@ const { issueSession, revokeSession, issuePendingSession } = require('../service
 const { generateSecret, verifyToken } = require('../services/totp');
 const { sendLoginAlert } = require('../services/email');
 const { encryptToString } = require('../utils/crypto');
-const { Errors } = require('../utils/errors');
 const { bruteForceGuard, recordFailedAttempt, resetAttempts } = require('../middleware/bruteForce');
 const verifyAuth = require('../middleware/auth');
 const verifyCsrf = require('../middleware/csrf');
@@ -20,11 +19,7 @@ const loginSchema = z.object({
   password: z.string().min(1).max(200)
 });
 
-const totpVerifySchema = z.object({
-  code: z.string().length(6).regex(/^\d{6}$/)
-});
-
-const totpEnableSchema = z.object({
+const totpCodeSchema = z.object({
   code: z.string().length(6).regex(/^\d{6}$/)
 });
 
@@ -72,7 +67,7 @@ router.post('/login', bruteForceGuard, async (req, res) => {
 // POST /api/auth/2fa/verify
 router.post('/2fa/verify', async (req, res) => {
   try {
-    const body = totpVerifySchema.parse(req.body);
+    const body = totpCodeSchema.parse(req.body);
     const pendingToken = req.cookies?.pending_token;
 
     if (!pendingToken) {
@@ -133,18 +128,27 @@ router.post('/2fa/verify', async (req, res) => {
 });
 
 // POST /api/auth/2fa/setup — generate QR code (called before first login)
-router.post('/2fa/setup', async (req, res) => {
+router.post('/2fa/setup', bruteForceGuard, async (req, res) => {
   try {
     const body = loginSchema.parse(req.body);
 
     const admin = await prisma.adminUser.findUnique({ where: { email: body.email } });
     if (!admin || !admin.isActive) {
+      await recordFailedAttempt(req.ip);
       return res.status(401).json({ code: 'UNAUTHORIZED', message: 'Invalid credentials' });
     }
 
     const passwordMatch = await bcrypt.compare(body.password, admin.passwordHash);
     if (!passwordMatch) {
+      await recordFailedAttempt(req.ip);
       return res.status(401).json({ code: 'UNAUTHORIZED', message: 'Invalid credentials' });
+    }
+
+    await resetAttempts(req.ip);
+
+    // Guard: if TOTP already enabled, reject re-setup
+    if (admin.isTotpEnabled) {
+      return res.status(409).json({ code: 'CONFLICT', message: '2FA is already enabled' });
     }
 
     // Store temp secret (not yet enabled)
@@ -171,7 +175,7 @@ router.post('/2fa/setup', async (req, res) => {
 // POST /api/auth/2fa/enable — verify first code + enable
 router.post('/2fa/enable', async (req, res) => {
   try {
-    const body = totpEnableSchema.parse(req.body);
+    const body = totpCodeSchema.parse(req.body);
 
     // Verify request comes from setup flow — use pending_token or just require email/password again
     const pendingToken = req.cookies?.pending_token;
@@ -184,6 +188,10 @@ router.post('/2fa/enable', async (req, res) => {
       payload = jwt.verify(pendingToken, process.env.ADMIN_JWT_SECRET);
     } catch {
       return res.status(401).json({ code: 'UNAUTHORIZED', message: 'Session expired' });
+    }
+
+    if (payload.type !== 'admin_pending') {
+      return res.status(401).json({ code: 'UNAUTHORIZED', message: 'Invalid session type' });
     }
 
     const admin = await prisma.adminUser.findUnique({ where: { id: payload.adminId } });

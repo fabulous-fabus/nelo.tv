@@ -52,7 +52,7 @@ async function revokeSession(req, res) {
   const token = req.cookies?.access_token;
   if (token) {
     try {
-      const payload = jwt.decode(token);
+      const payload = jwt.verify(token, process.env.ADMIN_JWT_SECRET);
       if (payload?.exp) {
         const ttl = payload.exp - Math.floor(Date.now() / 1000);
         if (ttl > 0) {
