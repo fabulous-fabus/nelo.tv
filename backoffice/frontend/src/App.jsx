@@ -5,6 +5,12 @@ import Login from './pages/Login';
 import TwoFactor from './pages/TwoFactor';
 import Dashboard from './pages/Dashboard';
 import NotFound from './pages/NotFound';
+import Clients from './pages/Clients';
+import ClientDetail from './pages/ClientDetail';
+import ClientForm from './pages/forms/ClientForm';
+import Subscriptions from './pages/Subscriptions';
+import SubscriptionDetail from './pages/SubscriptionDetail';
+import SubscriptionForm from './pages/forms/SubscriptionForm';
 
 function ProtectedRoute({ children }) {
   const { vendor } = useAuthStore();
@@ -26,6 +32,12 @@ export default function App() {
           }
         >
           <Route index element={<Dashboard />} />
+          <Route path="clients" element={<Clients />} />
+          <Route path="clients/:id" element={<ClientDetail />} />
+          <Route path="clients/:id/edit" element={<ClientForm />} />
+          <Route path="subscriptions" element={<Subscriptions />} />
+          <Route path="subscriptions/:id" element={<SubscriptionDetail />} />
+          <Route path="subscriptions/new" element={<SubscriptionForm />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
