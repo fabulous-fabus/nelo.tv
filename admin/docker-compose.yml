@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  admin-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: admin-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    ports:
+      - "3003:3003"
+    networks:
+      - nelo_network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3003/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  admin-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: admin-frontend
+    restart: unless-stopped
+    ports:
+      - "5174:80"
+    networks:
+      - nelo_network
+    depends_on:
+      admin-api:
+        condition: service_healthy
+
+networks:
+  nelo_network:
+    external: true
