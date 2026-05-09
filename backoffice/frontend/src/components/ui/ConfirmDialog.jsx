@@ -1,12 +1,13 @@
-export default function ConfirmDialog({ isOpen, title, message, confirmText, onConfirm, onCancel, isLoading }) {
+export default function ConfirmDialog({ isOpen, title, message, confirmText, onConfirm, onCancel, isLoading, children }) {
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-dark-surface border border-dark-border rounded-lg p-6 max-w-sm">
+      <div className="bg-dark-surface border border-dark-border rounded-lg p-6 max-w-sm w-full mx-4">
         <h2 className="text-xl font-bold mb-2">{title}</h2>
         <p className="text-gray-400 mb-6">{message}</p>
-        <div className="flex gap-3">
+        {children}
+        <div className="flex gap-3 mt-6">
           <button
             onClick={onCancel}
             disabled={isLoading}

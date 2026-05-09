@@ -5,7 +5,9 @@ export default function Badge({ status }) {
     EXPIRED: 'bg-red-900 text-red-200',
     SUSPENDED: 'bg-gray-700 text-gray-200',
     UNPAID: 'bg-yellow-900 text-yellow-200',
-    ARCHIVED: 'bg-slate-800 text-slate-400'
+    ARCHIVED: 'bg-slate-800 text-slate-400',
+    PAID: 'bg-green-900 text-green-200',
+    REFUNDED: 'bg-blue-900 text-blue-200'
   };
 
   return (
