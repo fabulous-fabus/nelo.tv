@@ -7,6 +7,8 @@ const logger = require('../utils/logger');
 
 const router = express.Router();
 
+router.use(verifyAuth);
+
 // GET /api/dashboard/stats
 router.get('/stats', async (req, res) => {
   try {
