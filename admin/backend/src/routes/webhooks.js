@@ -127,7 +127,11 @@ async function getVendorSubId(stripeSubscriptionId) {
     where: { stripeSubscriptionId },
     select: { id: true }
   });
-  return sub?.id || '';
+  if (!sub) {
+    logger.warn('VendorSubscription not found for Stripe subscription', { stripeSubscriptionId });
+    throw new Error(`VendorSubscription not found for ${stripeSubscriptionId}`);
+  }
+  return sub.id;
 }
 
 module.exports = router;
