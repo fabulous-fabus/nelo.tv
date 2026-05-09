@@ -1,4 +1,4 @@
-const { prisma } = require('../config/prisma');
+const { prisma, withVendorContext } = require('../config/prisma');
 const bridgeClient = require('../services/bridgeClient');
 const { acquireLock, releaseLock } = require('../utils/jobLock');
 const logger = require('../utils/logger');
@@ -23,7 +23,7 @@ async function run() {
     let failed = 0;
 
     try {
-      // Query ACTIVE subscriptions past expiration
+      // Query ACTIVE subscriptions past expiration (global query, no vendor context)
       const now = new Date();
 
       const subscriptions = await prisma.subscription.findMany({
@@ -33,45 +33,67 @@ async function run() {
             lte: now,
           },
         },
+        include: {
+          client: {
+            include: {
+              vendor: true,
+            },
+          },
+        },
       });
 
       logger.info(`Found ${subscriptions.length} subscriptions to auto-suspend`);
 
-      // Process each subscription
-      for (const subscription of subscriptions) {
-        try {
-          // Revoke Bridge token if available
-          if (subscription.bridgeToken) {
+      // Group subscriptions by vendorId for isolated processing
+      const byVendor = {};
+      for (const sub of subscriptions) {
+        const vendorId = sub.client.vendor.id;
+        if (!byVendor[vendorId]) {
+          byVendor[vendorId] = [];
+        }
+        byVendor[vendorId].push(sub);
+      }
+
+      // Process each vendor's subscriptions within vendor context
+      for (const [vendorId, vendorSubs] of Object.entries(byVendor)) {
+        await withVendorContext(vendorId, async (tx) => {
+          const revokedIds = [];
+
+          // First pass: revoke Bridge tokens
+          for (const subscription of vendorSubs) {
             try {
-              await bridgeClient.revokeBridgeUser(subscription.bridgeToken, subscription.expirationDate);
+              // Revoke Bridge token if available
+              if (subscription.bridgeToken) {
+                try {
+                  await bridgeClient.revokeBridgeUser(subscription.bridgeToken, subscription.expirationDate);
+                } catch (error) {
+                  logger.warn(`Failed to revoke Bridge token for subscription ${subscription.id}`, {
+                    error: error.message,
+                  });
+                  // Continue with status update even if token revocation fails
+                }
+              }
+              revokedIds.push(subscription.id);
             } catch (error) {
-              logger.warn(`Failed to revoke Bridge token for subscription ${subscription.id}`, {
+              failed++;
+              logger.error(`Error processing subscription ${subscription.id}`, {
                 error: error.message,
               });
-              // Continue with status update even if token revocation fails
             }
           }
 
-          // Update subscription status to EXPIRED
-          await prisma.subscription.update({
-            where: { id: subscription.id },
-            data: {
-              status: 'EXPIRED',
-            },
-          });
-
-          suspended++;
-          logger.info(`Subscription expired and suspended`, {
-            subscriptionId: subscription.id,
-            vendorId: subscription.vendorId,
-          });
-        } catch (error) {
-          failed++;
-          logger.error(`Error suspending subscription ${subscription.id}`, {
-            error: error.message,
-          });
-          // Continue with next subscription
-        }
+          // Batch update all revoked subscriptions
+          if (revokedIds.length > 0) {
+            const result = await tx.subscription.updateMany({
+              where: { id: { in: revokedIds } },
+              data: {
+                status: 'EXPIRED',
+              },
+            });
+            suspended += result.count;
+            logger.info(`Batch suspended ${result.count} subscriptions for vendor ${vendorId}`);
+          }
+        });
       }
 
       logger.info(`Auto-suspend completed: ${suspended} suspended, ${failed} failed`, {

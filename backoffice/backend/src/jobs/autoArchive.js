@@ -1,4 +1,4 @@
-const { prisma } = require('../config/prisma');
+const { prisma, withVendorContext } = require('../config/prisma');
 const { acquireLock, releaseLock } = require('../utils/jobLock');
 const logger = require('../utils/logger');
 
@@ -22,11 +22,11 @@ async function run() {
     }
 
     try {
-      // Query EXPIRED/SUSPENDED subscriptions older than 7 days
+      // Query EXPIRED/SUSPENDED subscriptions older than 7 days (global query, no vendor context)
       const now = new Date();
       const archiveThresholdTime = new Date(now.getTime() - ARCHIVE_THRESHOLD_DAYS * MS_PER_DAY);
 
-      const result = await prisma.subscription.updateMany({
+      const subscriptionsToArchive = await prisma.subscription.findMany({
         where: {
           status: {
             in: ['EXPIRED', 'SUSPENDED'],
@@ -35,12 +35,45 @@ async function run() {
             lte: archiveThresholdTime,
           },
         },
-        data: {
-          status: 'ARCHIVED',
+        include: {
+          client: {
+            include: {
+              vendor: true,
+            },
+          },
         },
       });
 
-      logger.info(`Auto-archive completed: ${result.count} archived`, {
+      // Group subscriptions by vendorId for isolated processing
+      const byVendor = {};
+      for (const sub of subscriptionsToArchive) {
+        const vendorId = sub.client.vendor.id;
+        if (!byVendor[vendorId]) {
+          byVendor[vendorId] = [];
+        }
+        byVendor[vendorId].push(sub);
+      }
+
+      let totalArchived = 0;
+
+      // Process each vendor's subscriptions within vendor context
+      for (const [vendorId, vendorSubs] of Object.entries(byVendor)) {
+        await withVendorContext(vendorId, async (tx) => {
+          const subIds = vendorSubs.map((sub) => sub.id);
+          const result = await tx.subscription.updateMany({
+            where: {
+              id: { in: subIds },
+            },
+            data: {
+              status: 'ARCHIVED',
+            },
+          });
+          totalArchived += result.count;
+          logger.info(`Archived ${result.count} subscriptions for vendor ${vendorId}`);
+        });
+      }
+
+      logger.info(`Auto-archive completed: ${totalArchived} archived`, {
         duration: Date.now() - startTime,
       });
     } finally {

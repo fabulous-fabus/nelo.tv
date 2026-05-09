@@ -1,4 +1,4 @@
-const { prisma } = require('../config/prisma');
+const { prisma, withVendorContext } = require('../config/prisma');
 const { acquireLock, releaseLock } = require('../utils/jobLock');
 const logger = require('../utils/logger');
 
@@ -22,11 +22,11 @@ async function run() {
     }
 
     try {
-      // Query ACTIVE subscriptions within 14 days of expiration
+      // Query ACTIVE subscriptions within 14 days of expiration (global query, no vendor context)
       const now = new Date();
       const futureDate = new Date(now.getTime() + ALERT_THRESHOLD_D14 * MS_PER_DAY);
 
-      const result = await prisma.subscription.updateMany({
+      const subscriptionsToSync = await prisma.subscription.findMany({
         where: {
           status: 'ACTIVE',
           expirationDate: {
@@ -34,12 +34,45 @@ async function run() {
             gt: now,
           },
         },
-        data: {
-          status: 'EXPIRING_SOON',
+        include: {
+          client: {
+            include: {
+              vendor: true,
+            },
+          },
         },
       });
 
-      logger.info(`Status sync completed: ${result.count} updated to EXPIRING_SOON`, {
+      // Group subscriptions by vendorId for isolated processing
+      const byVendor = {};
+      for (const sub of subscriptionsToSync) {
+        const vendorId = sub.client.vendor.id;
+        if (!byVendor[vendorId]) {
+          byVendor[vendorId] = [];
+        }
+        byVendor[vendorId].push(sub);
+      }
+
+      let totalUpdated = 0;
+
+      // Process each vendor's subscriptions within vendor context
+      for (const [vendorId, vendorSubs] of Object.entries(byVendor)) {
+        await withVendorContext(vendorId, async (tx) => {
+          const subIds = vendorSubs.map((sub) => sub.id);
+          const result = await tx.subscription.updateMany({
+            where: {
+              id: { in: subIds },
+            },
+            data: {
+              status: 'EXPIRING_SOON',
+            },
+          });
+          totalUpdated += result.count;
+          logger.info(`Updated ${result.count} subscriptions to EXPIRING_SOON for vendor ${vendorId}`);
+        });
+      }
+
+      logger.info(`Status sync completed: ${totalUpdated} updated to EXPIRING_SOON`, {
         duration: Date.now() - startTime,
       });
     } finally {
