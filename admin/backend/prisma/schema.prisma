@@ -1,0 +1,134 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("ADMIN_DATABASE_URL")
+  schemas  = ["admin"]
+}
+
+model AdminUser {
+  id            String          @id @default(cuid())
+  email         String          @unique
+  passwordHash  String
+  totpSecretEnc String?
+  isTotpEnabled Boolean         @default(false)
+  lastLoginAt   DateTime?
+  lastLoginIp   String?
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  auditLogs     AdminAuditLog[]
+
+  @@map("admin_users")
+  @@schema("admin")
+}
+
+model SaasPlan {
+  id                  String               @id @default(cuid())
+  name                String               @unique
+  displayName         String
+  priceMonthly        Decimal              @db.Decimal(10, 2)
+  priceAnnual         Decimal?             @db.Decimal(10, 2)
+  features            Json
+  maxClients          Int
+  isActive            Boolean              @default(true)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  vendorSubscriptions VendorSubscription[]
+
+  @@map("saas_plans")
+  @@schema("admin")
+}
+
+enum VendorSubscriptionStatus {
+  TRIAL
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  SUSPENDED
+
+  @@schema("admin")
+}
+
+model VendorSubscription {
+  id                   String                   @id @default(cuid())
+  vendorId             String                   @unique
+  planId               String?
+  status               VendorSubscriptionStatus @default(TRIAL)
+  stripeCustomerId     String?                  @unique
+  stripeSubscriptionId String?                  @unique
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  trialEnd             DateTime?
+  canceledAt           DateTime?
+  suspendedAt          DateTime?
+  suspendedByAdminId   String?
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+  plan                 SaasPlan?                @relation(fields: [planId], references: [id])
+  payments             SaasPayment[]
+
+  @@index([status])
+  @@index([vendorId])
+  @@map("vendor_subscriptions")
+  @@schema("admin")
+}
+
+enum SaasPaymentStatus {
+  PAID
+  FAILED
+  REFUNDED
+
+  @@schema("admin")
+}
+
+model SaasPayment {
+  id                   String             @id @default(cuid())
+  vendorSubscriptionId String
+  stripeInvoiceId      String?            @unique
+  amount               Decimal            @db.Decimal(10, 2)
+  currency             String             @default("EUR")
+  status               SaasPaymentStatus
+  paidAt               DateTime?
+  createdAt            DateTime           @default(now())
+  vendorSubscription   VendorSubscription @relation(fields: [vendorSubscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([vendorSubscriptionId])
+  @@map("saas_payments")
+  @@schema("admin")
+}
+
+model PromoCode {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  discountPercent Int
+  maxUses         Int?
+  usedCount       Int       @default(0)
+  expiresAt       DateTime?
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("promo_codes")
+  @@schema("admin")
+}
+
+model AdminAuditLog {
+  id         String    @id @default(cuid())
+  adminId    String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime  @default(now())
+  admin      AdminUser @relation(fields: [adminId], references: [id])
+
+  @@index([adminId])
+  @@index([createdAt])
+  @@map("admin_audit_logs")
+  @@schema("admin")
+}
