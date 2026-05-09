@@ -1,0 +1,47 @@
+name: NeloTV
+options:
+  bundleIdPrefix: tv.nelo
+  deploymentTarget:
+    iOS: "16.0"
+  defaultConfig: Debug
+  createIntermediateGroups: true
+  xcodeVersion: "15.0"
+
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    IPHONEOS_DEPLOYMENT_TARGET: 16.0
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    PRODUCT_BUNDLE_IDENTIFIER: tv.nelo.app
+    INFOPLIST_FILE: NeloTV/Resources/Info.plist
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_BITCODE: NO
+    DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  NeloTV:
+    type: application
+    platform: iOS
+    sources:
+      - path: NeloTV
+        excludes:
+          - "**/*.md"
+    resources:
+      - path: NeloTV/Resources
+    info:
+      path: NeloTV/Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Nelo.tv
+    entitlements:
+      path: NeloTV/NeloTV.entitlements
+    dependencies: []

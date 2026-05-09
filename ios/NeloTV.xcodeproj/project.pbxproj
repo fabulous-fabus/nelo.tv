@@ -1,0 +1,557 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08B6267B98BD71D75A171BAB /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F9CB45588945B80D9EDD8D /* LoginView.swift */; };
+		0963FCB3363A7EBDE10E8F9E /* ParentalGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B647E56BF45C639964910FEC /* ParentalGateView.swift */; };
+		168EA3768B6FEF7D07B5C52E /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB688C470F7811A81E9A49F /* APIService.swift */; };
+		252D6033A9C8B31E9DB04045 /* LibreSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFA3F7F3451997DB4AE8A6C /* LibreSource.swift */; };
+		2E092DA2C4633D6570A0ADE9 /* UserInfoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEBD9FD425FC42F74C9E0865 /* UserInfoViewModel.swift */; };
+		33BE2450D948ABC36C3D8351 /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9C70BFB9B4BBCDD6717BA5 /* ProfilePickerView.swift */; };
+		3DEF8BA5DDFF30CBD5AC6751 /* NeloTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC193FB8308C64AE827D03B /* NeloTVApp.swift */; };
+		3E36483931CF2C31A6CA2EA4 /* WatchHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6EFFFA2219B98BCC7AB62EE /* WatchHistoryView.swift */; };
+		3ECE7C8354B9A35D5414A1C4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 51D299F5380955419345CA57 /* Assets.xcassets */; };
+		43EDB9760BECD9A148B7EF65 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8433B0B97685C995F7BCD822 /* Preview Assets.xcassets */; };
+		48476A316043BBB6EAF049CD /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 923FA43E50618359755A969B /* KeychainService.swift */; };
+		4A3FE87BC61740E814C6D802 /* ProfileSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C234A4F3D4603798A2011A9 /* ProfileSetupView.swift */; };
+		4F4D8EC2E9A4B8D4F4467D6B /* SecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2A7FEC35AF0C00CAB77C44 /* SecurityService.swift */; };
+		5C1CF4BE937C97186BACD68F /* Channel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC7FBF45629942EA36A039C /* Channel.swift */; };
+		62F2913692C231190435CFD4 /* SubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 018936954C275172EA20B0E5 /* SubscriptionView.swift */; };
+		64F7241EA8AAFA4681452CD0 /* LibreModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8932E20200957D118AB2AE46 /* LibreModeView.swift */; };
+		6A64889557C205DC176119BA /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF9A5175C2A39F7D960E4D4F /* SettingsView.swift */; };
+		6DD7B9010E9166E3C871F85C /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EDEA8850D6B8196D370DBDE /* PlayerView.swift */; };
+		6E22D85BF4911D8F8ADE6DD3 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C889860AE64F16486589E7F2 /* Profile.swift */; };
+		6EF8E417FF91A46022C50464 /* PlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FADBF664BB0408548188E36 /* PlayerViewModel.swift */; };
+		801A933183A5E299A7CE4E07 /* UserInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47A160974502CFA5D77FA0B2 /* UserInfo.swift */; };
+		80A03EEA36E1648C7ECF1FD2 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF19AC3B12E1BED4E1E5A72 /* WelcomeView.swift */; };
+		8AD03C9A2CA2BD217D927AF8 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF149E7A0AE72FFAC59952AC /* RootView.swift */; };
+		999FE22490166B5C5F163E0A /* ChannelListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1653CC41E21424C64D2206 /* ChannelListView.swift */; };
+		A428861536A2F43FB35BE8E9 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23974C6B218ED7E76A8287E6 /* ProfileViewModel.swift */; };
+		B63D33DFD0F8F53EFCB856D2 /* ChannelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B35622839526D9EA706FCA3 /* ChannelViewModel.swift */; };
+		BBEA036F6CBE24A9F529A28C /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A856D70DC2D0F7CA6D09300E /* NotificationService.swift */; };
+		BF3B423EAE5EE45A40B2D116 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 645DC169B18B2715E8751808 /* AuthService.swift */; };
+		D4405E655550048DFDA01EB3 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05211022BA4C403698943E6 /* FavoritesView.swift */; };
+		DD701E7C2AAFCB221DE46D9E /* DeviceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF55F9AB0084EB3C1E84B711 /* DeviceService.swift */; };
+		E8F0368C64E2B12245D714C5 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABBF1ABFAA2F589359F6E9F /* ProfileEditView.swift */; };
+		FCC855029552C85B12E00F07 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7EEB7A43BE4FA1093D9482 /* MainTabView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		018936954C275172EA20B0E5 /* SubscriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionView.swift; sourceTree = "<group>"; };
+		1BA2090AA7B4A7F3B2E90A23 /* NeloTV.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NeloTV.entitlements; sourceTree = "<group>"; };
+		1FF19AC3B12E1BED4E1E5A72 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		23974C6B218ED7E76A8287E6 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		2EDEA8850D6B8196D370DBDE /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		351EAA26AADB3440AE3F044E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3DC7FBF45629942EA36A039C /* Channel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Channel.swift; sourceTree = "<group>"; };
+		3FADBF664BB0408548188E36 /* PlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewModel.swift; sourceTree = "<group>"; };
+		47A160974502CFA5D77FA0B2 /* UserInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfo.swift; sourceTree = "<group>"; };
+		4B7EEB7A43BE4FA1093D9482 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		51D299F5380955419345CA57 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5ABBF1ABFAA2F589359F6E9F /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		5C234A4F3D4603798A2011A9 /* ProfileSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSetupView.swift; sourceTree = "<group>"; };
+		645DC169B18B2715E8751808 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		8433B0B97685C995F7BCD822 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		8932E20200957D118AB2AE46 /* LibreModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreModeView.swift; sourceTree = "<group>"; };
+		8EB688C470F7811A81E9A49F /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		923FA43E50618359755A969B /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		9B35622839526D9EA706FCA3 /* ChannelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelViewModel.swift; sourceTree = "<group>"; };
+		A856D70DC2D0F7CA6D09300E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		AB9C70BFB9B4BBCDD6717BA5 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
+		AC1653CC41E21424C64D2206 /* ChannelListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelListView.swift; sourceTree = "<group>"; };
+		ADC193FB8308C64AE827D03B /* NeloTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeloTVApp.swift; sourceTree = "<group>"; };
+		B647E56BF45C639964910FEC /* ParentalGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentalGateView.swift; sourceTree = "<group>"; };
+		BF9A5175C2A39F7D960E4D4F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C889860AE64F16486589E7F2 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		CF149E7A0AE72FFAC59952AC /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D05211022BA4C403698943E6 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		D6EFFFA2219B98BCC7AB62EE /* WatchHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHistoryView.swift; sourceTree = "<group>"; };
+		D9F9CB45588945B80D9EDD8D /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		DF55F9AB0084EB3C1E84B711 /* DeviceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceService.swift; sourceTree = "<group>"; };
+		E1C3542661AE0C695FAB249B /* NeloTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NeloTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FAFA3F7F3451997DB4AE8A6C /* LibreSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibreSource.swift; sourceTree = "<group>"; };
+		FB2A7FEC35AF0C00CAB77C44 /* SecurityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityService.swift; sourceTree = "<group>"; };
+		FEBD9FD425FC42F74C9E0865 /* UserInfoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfoViewModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3AB66E9A758A381438D2E695 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8EB688C470F7811A81E9A49F /* APIService.swift */,
+				645DC169B18B2715E8751808 /* AuthService.swift */,
+				DF55F9AB0084EB3C1E84B711 /* DeviceService.swift */,
+				923FA43E50618359755A969B /* KeychainService.swift */,
+				A856D70DC2D0F7CA6D09300E /* NotificationService.swift */,
+				FB2A7FEC35AF0C00CAB77C44 /* SecurityService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		52922A3FFA1ED08B1288D1B4 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				9B35622839526D9EA706FCA3 /* ChannelViewModel.swift */,
+				3FADBF664BB0408548188E36 /* PlayerViewModel.swift */,
+				23974C6B218ED7E76A8287E6 /* ProfileViewModel.swift */,
+				FEBD9FD425FC42F74C9E0865 /* UserInfoViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		5E0655D84BC636E2562EF271 /* NeloTV */ = {
+			isa = PBXGroup;
+			children = (
+				1BA2090AA7B4A7F3B2E90A23 /* NeloTV.entitlements */,
+				878CFD0A9E15E09C9E5A82EE /* App */,
+				8A822508E13E03AAE39FC9DD /* Models */,
+				77CA559D4F40AEDA4F5519C4 /* Preview Content */,
+				A1915E717B7DE0F099D43A9A /* Resources */,
+				3AB66E9A758A381438D2E695 /* Services */,
+				52922A3FFA1ED08B1288D1B4 /* ViewModels */,
+				AB1C80A0AF505D3AB94FE241 /* Views */,
+			);
+			path = NeloTV;
+			sourceTree = "<group>";
+		};
+		749DA38AEF9EE8365ACF3961 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				5ABBF1ABFAA2F589359F6E9F /* ProfileEditView.swift */,
+				AB9C70BFB9B4BBCDD6717BA5 /* ProfilePickerView.swift */,
+				5C234A4F3D4603798A2011A9 /* ProfileSetupView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		77CA559D4F40AEDA4F5519C4 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				8433B0B97685C995F7BCD822 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		878CFD0A9E15E09C9E5A82EE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4B7EEB7A43BE4FA1093D9482 /* MainTabView.swift */,
+				ADC193FB8308C64AE827D03B /* NeloTVApp.swift */,
+				CF149E7A0AE72FFAC59952AC /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8A822508E13E03AAE39FC9DD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3DC7FBF45629942EA36A039C /* Channel.swift */,
+				FAFA3F7F3451997DB4AE8A6C /* LibreSource.swift */,
+				C889860AE64F16486589E7F2 /* Profile.swift */,
+				47A160974502CFA5D77FA0B2 /* UserInfo.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		998E71E25018CBA1AA8FB472 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				8932E20200957D118AB2AE46 /* LibreModeView.swift */,
+				D9F9CB45588945B80D9EDD8D /* LoginView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		A0E6467C84BB49C61229660D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BF9A5175C2A39F7D960E4D4F /* SettingsView.swift */,
+				018936954C275172EA20B0E5 /* SubscriptionView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		A1915E717B7DE0F099D43A9A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				51D299F5380955419345CA57 /* Assets.xcassets */,
+				351EAA26AADB3440AE3F044E /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A6891AF59F6323086BBF3ED5 /* Parental */ = {
+			isa = PBXGroup;
+			children = (
+				B647E56BF45C639964910FEC /* ParentalGateView.swift */,
+			);
+			path = Parental;
+			sourceTree = "<group>";
+		};
+		AB1C80A0AF505D3AB94FE241 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				998E71E25018CBA1AA8FB472 /* Auth */,
+				D47F2853E9E2EEBDF559100D /* Channels */,
+				A6891AF59F6323086BBF3ED5 /* Parental */,
+				DAE70BF7705C885D83969B7D /* Player */,
+				749DA38AEF9EE8365ACF3961 /* Profile */,
+				A0E6467C84BB49C61229660D /* Settings */,
+				FDDC7D6545DEF90A2A96F56B /* Welcome */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D47F2853E9E2EEBDF559100D /* Channels */ = {
+			isa = PBXGroup;
+			children = (
+				AC1653CC41E21424C64D2206 /* ChannelListView.swift */,
+				D05211022BA4C403698943E6 /* FavoritesView.swift */,
+				D6EFFFA2219B98BCC7AB62EE /* WatchHistoryView.swift */,
+			);
+			path = Channels;
+			sourceTree = "<group>";
+		};
+		D6C2060809FCE8F7745D63A4 = {
+			isa = PBXGroup;
+			children = (
+				5E0655D84BC636E2562EF271 /* NeloTV */,
+				F0D430852146207D9F32FC86 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DAE70BF7705C885D83969B7D /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				2EDEA8850D6B8196D370DBDE /* PlayerView.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		F0D430852146207D9F32FC86 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1C3542661AE0C695FAB249B /* NeloTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FDDC7D6545DEF90A2A96F56B /* Welcome */ = {
+			isa = PBXGroup;
+			children = (
+				1FF19AC3B12E1BED4E1E5A72 /* WelcomeView.swift */,
+			);
+			path = Welcome;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D8B2669FCA36C958FDD940B7 /* NeloTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3260A76B3CCE4E8D77BDF0B /* Build configuration list for PBXNativeTarget "NeloTV" */;
+			buildPhases = (
+				BB34E49263A75C73CAE80AC3 /* Sources */,
+				AE09AEBF0F115FA03034F74D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NeloTV;
+			packageProductDependencies = (
+			);
+			productName = NeloTV;
+			productReference = E1C3542661AE0C695FAB249B /* NeloTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D87C961AA3512011BD7C9803 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					D8B2669FCA36C958FDD940B7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1E6C4B58955C6866E865F05C /* Build configuration list for PBXProject "NeloTV" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D6C2060809FCE8F7745D63A4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F0D430852146207D9F32FC86 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D8B2669FCA36C958FDD940B7 /* NeloTV */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AE09AEBF0F115FA03034F74D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3ECE7C8354B9A35D5414A1C4 /* Assets.xcassets in Resources */,
+				43EDB9760BECD9A148B7EF65 /* Preview Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BB34E49263A75C73CAE80AC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				168EA3768B6FEF7D07B5C52E /* APIService.swift in Sources */,
+				BF3B423EAE5EE45A40B2D116 /* AuthService.swift in Sources */,
+				5C1CF4BE937C97186BACD68F /* Channel.swift in Sources */,
+				999FE22490166B5C5F163E0A /* ChannelListView.swift in Sources */,
+				B63D33DFD0F8F53EFCB856D2 /* ChannelViewModel.swift in Sources */,
+				DD701E7C2AAFCB221DE46D9E /* DeviceService.swift in Sources */,
+				D4405E655550048DFDA01EB3 /* FavoritesView.swift in Sources */,
+				48476A316043BBB6EAF049CD /* KeychainService.swift in Sources */,
+				64F7241EA8AAFA4681452CD0 /* LibreModeView.swift in Sources */,
+				252D6033A9C8B31E9DB04045 /* LibreSource.swift in Sources */,
+				08B6267B98BD71D75A171BAB /* LoginView.swift in Sources */,
+				FCC855029552C85B12E00F07 /* MainTabView.swift in Sources */,
+				3DEF8BA5DDFF30CBD5AC6751 /* NeloTVApp.swift in Sources */,
+				BBEA036F6CBE24A9F529A28C /* NotificationService.swift in Sources */,
+				0963FCB3363A7EBDE10E8F9E /* ParentalGateView.swift in Sources */,
+				6DD7B9010E9166E3C871F85C /* PlayerView.swift in Sources */,
+				6EF8E417FF91A46022C50464 /* PlayerViewModel.swift in Sources */,
+				6E22D85BF4911D8F8ADE6DD3 /* Profile.swift in Sources */,
+				E8F0368C64E2B12245D714C5 /* ProfileEditView.swift in Sources */,
+				33BE2450D948ABC36C3D8351 /* ProfilePickerView.swift in Sources */,
+				4A3FE87BC61740E814C6D802 /* ProfileSetupView.swift in Sources */,
+				A428861536A2F43FB35BE8E9 /* ProfileViewModel.swift in Sources */,
+				8AD03C9A2CA2BD217D927AF8 /* RootView.swift in Sources */,
+				4F4D8EC2E9A4B8D4F4467D6B /* SecurityService.swift in Sources */,
+				6A64889557C205DC176119BA /* SettingsView.swift in Sources */,
+				62F2913692C231190435CFD4 /* SubscriptionView.swift in Sources */,
+				801A933183A5E299A7CE4E07 /* UserInfo.swift in Sources */,
+				2E092DA2C4633D6570A0ADE9 /* UserInfoViewModel.swift in Sources */,
+				3E36483931CF2C31A6CA2EA4 /* WatchHistoryView.swift in Sources */,
+				80A03EEA36E1648C7ECF1FD2 /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		387E73E6E6C40699543B825E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = NeloTV/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.nelo.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		423CCA423AF662B496782D40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = NeloTV/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.nelo.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6BE50253C53F4CA8EF1E0ACE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NeloTV/NeloTV.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = NeloTV/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = Nelo.tv;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BA390581488EE581BCB466D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NeloTV/NeloTV.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = NeloTV/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = Nelo.tv;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1E6C4B58955C6866E865F05C /* Build configuration list for PBXProject "NeloTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				423CCA423AF662B496782D40 /* Debug */,
+				387E73E6E6C40699543B825E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A3260A76B3CCE4E8D77BDF0B /* Build configuration list for PBXNativeTarget "NeloTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA390581488EE581BCB466D2 /* Debug */,
+				6BE50253C53F4CA8EF1E0ACE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D87C961AA3512011BD7C9803 /* Project object */;
+}
