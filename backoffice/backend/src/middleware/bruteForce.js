@@ -1,5 +1,5 @@
 const { prisma } = require('../config/prisma');
-const redis = require('../config/redis');
+const { client: redisClient } = require('../config/redis');
 const { Errors } = require('../utils/errors');
 const logger = require('../utils/logger');
 
@@ -20,7 +20,7 @@ const bruteForceGuard = async (req, res, next) => {
     }
 
     // Check Redis attempts
-    const attempts = parseInt(await redis.get(key)) || 0;
+    const attempts = parseInt(await redisClient.get(key)) || 0;
     if (attempts >= MAX_ATTEMPTS) {
       // Block in database
       await prisma.ipBlock.upsert({
@@ -33,7 +33,7 @@ const bruteForceGuard = async (req, res, next) => {
     }
 
     // Store attempt counter
-    await redis.setEx(key, ATTEMPT_WINDOW, attempts + 1);
+    await redisClient.setEx(key, ATTEMPT_WINDOW, attempts + 1);
     req.ip = ip;
     next();
   } catch (error) {
@@ -44,7 +44,7 @@ const bruteForceGuard = async (req, res, next) => {
 
 const resetAttempts = async (ip) => {
   try {
-    await redis.del(`bo:login:attempts:${ip}`);
+    await redisClient.del(`bo:login:attempts:${ip}`);
   } catch (error) {
     logger.error('Failed to reset brute force attempts', { ip, error: error.message });
   }

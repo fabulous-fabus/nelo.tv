@@ -2,6 +2,8 @@ const { PrismaClient } = require('@prisma/client');
 
 let bridgePrisma;
 
+const logLevel = process.env.NODE_ENV === 'test' ? [] : ['warn', 'error'];
+
 if (process.env.NODE_ENV === 'production') {
   bridgePrisma = new PrismaClient({
     datasources: {
@@ -9,6 +11,7 @@ if (process.env.NODE_ENV === 'production') {
         url: process.env.BRIDGE_DATABASE_URL,
       },
     },
+    log: logLevel,
   });
 } else {
   if (!global.bridgePrisma) {
@@ -18,7 +21,7 @@ if (process.env.NODE_ENV === 'production') {
           url: process.env.BRIDGE_DATABASE_URL,
         },
       },
-      log: ['warn', 'error'],
+      log: logLevel,
     });
   }
   bridgePrisma = global.bridgePrisma;

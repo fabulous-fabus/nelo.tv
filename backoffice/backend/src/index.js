@@ -16,12 +16,15 @@ const server = http.createServer(app);
 server.listen(PORT, async () => {
   logger.info(`Server running on port ${PORT} [${NODE_ENV}]`);
 
-  // Initialize cron jobs after server starts
-  try {
-    await initJobs();
-  } catch (error) {
-    logger.error('Failed to initialize jobs', { error: error.message });
-    process.exit(1);
+  // Skip job initialization in test environment
+  if (NODE_ENV !== 'test') {
+    // Initialize cron jobs after server starts
+    try {
+      await initJobs();
+    } catch (error) {
+      logger.error('Failed to initialize jobs', { error: error.message });
+      process.exit(1);
+    }
   }
 });
 

@@ -96,7 +96,7 @@ router.post('/2fa/verify', async (req, res) => {
     }
 
     // Get pending session from Redis
-    const redis = require('../config/redis');
+    const { client: redis } = require('../config/redis');
     const pendingDataStr = await redis.get(`bo:pending:${pendingToken}`);
     if (!pendingDataStr) {
       return res.status(401).json(Errors.UNAUTHORIZED({ reason: '2FA session expired' }).details);

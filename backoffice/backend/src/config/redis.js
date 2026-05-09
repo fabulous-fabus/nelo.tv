@@ -9,11 +9,15 @@ const client = redis.createClient({
 });
 
 client.on('error', (err) => {
-  logger.error('Redis client error', { error: err.message });
+  if (process.env.NODE_ENV !== 'test') {
+    logger.error('Redis client error', { error: err.message });
+  }
 });
 
 client.on('connect', () => {
-  logger.info('Redis client connected');
+  if (process.env.NODE_ENV !== 'test') {
+    logger.info('Redis client connected');
+  }
 });
 
 const connect = async () => {

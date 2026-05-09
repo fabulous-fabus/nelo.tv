@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { nanoid } = require('nanoid');
-const redis = require('../config/redis');
+const { client: redis } = require('../config/redis');
 const { prisma } = require('../config/prisma');
 const logger = require('../utils/logger');
 

@@ -2,12 +2,14 @@ const { PrismaClient } = require('@prisma/client');
 
 let prisma;
 
+const logLevel = process.env.NODE_ENV === 'test' ? [] : ['warn', 'error'];
+
 if (process.env.NODE_ENV === 'production') {
-  prisma = new PrismaClient();
+  prisma = new PrismaClient({ log: logLevel });
 } else {
   if (!global.prisma) {
     global.prisma = new PrismaClient({
-      log: ['warn', 'error'],
+      log: logLevel,
     });
   }
   prisma = global.prisma;
