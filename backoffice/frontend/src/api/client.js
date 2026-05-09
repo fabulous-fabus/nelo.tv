@@ -2,7 +2,7 @@ import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
 
 const client = axios.create({
-  baseURL: '/api',
+  baseURL: '',
   withCredentials: true
 });
 

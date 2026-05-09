@@ -4,8 +4,11 @@ const logger = require('./utils/logger');
 const { helmet, cors, limiter } = require('./middleware/security');
 const authRoutes = require('./routes/auth');
 const subscriptionsRoutes = require('./routes/subscriptions');
-const settingsRoutes = require('./routes/settings');
+const clientsRoutes = require('./routes/clients');
 const dashboardRoutes = require('./routes/dashboard');
+const paymentsRoutes = require('./routes/payments');
+const settingsRoutes = require('./routes/settings');
+const billingRoutes = require('./routes/billing');
 
 // Create Express app
 const app = express();
@@ -32,10 +35,13 @@ app.get('/api/health', (req, res) => {
 });
 
 // Routes
-app.use('/auth', authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/subscriptions', subscriptionsRoutes);
-app.use('/api/settings', settingsRoutes);
+app.use('/api/clients', clientsRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/payments', paymentsRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/billing', billingRoutes);
 
 // 404 Handler
 app.use((req, res) => {

@@ -6,35 +6,11 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: nelo_backoffice_api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
     ports:
       - "3001:3001"
-    environment:
-      NODE_ENV: development
-      PORT: 3001
-      BACKOFFICE_DATABASE_URL: postgresql://nelo_user:nelo_password@postgres:5432/nelo_db?schema=backoffice
-      BRIDGE_DATABASE_URL: postgresql://nelo_user:nelo_password@postgres:5432/nelo_db
-      REDIS_URL: redis://redis:6379
-      BACKOFFICE_JWT_SECRET: ${BACKOFFICE_JWT_SECRET:-your_backoffice_jwt_secret_key_change_in_production}
-      BACKOFFICE_ENCRYPTION_KEY: ${BACKOFFICE_ENCRYPTION_KEY:-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
-      BRIDGE_JWT_SECRET: ${BRIDGE_JWT_SECRET:-your_bridge_jwt_secret_key_change_in_production}
-      BRIDGE_ENCRYPTION_KEY: ${BRIDGE_ENCRYPTION_KEY:-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
-      SESSION_TIMEOUT_SECS: ${SESSION_TIMEOUT_SECS:-28800}
-      BRUTE_FORCE_MAX_ATTEMPTS: ${BRUTE_FORCE_MAX_ATTEMPTS:-5}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
-      LOG_LEVEL: ${LOG_LEVEL:-info}
-      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
-      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-100}
-      BRUTE_FORCE_RESET_MS: ${BRUTE_FORCE_RESET_MS:-900000}
-      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
-      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
-      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER}
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT}
-      SMTP_USER: ${SMTP_USER}
-      SMTP_PASS: ${SMTP_PASS}
-      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-noreply@nelo.tv}
-      APP_STORE_LINK: ${APP_STORE_LINK:-https://apps.apple.com/...}
-      APK_LINK: ${APK_LINK:-https://nelo.tv/app.apk}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
       interval: 10s
@@ -42,7 +18,20 @@ services:
       retries: 5
     networks:
       - nelo_network
+
+  backoffice-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nelo_backoffice_frontend
     restart: unless-stopped
+    ports:
+      - "5173:80"
+    networks:
+      - nelo_network
+    depends_on:
+      backoffice-api:
+        condition: service_healthy
 
 networks:
   nelo_network:

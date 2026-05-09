@@ -9,7 +9,7 @@ export default function TopBar() {
 
   const handleLogout = async () => {
     try {
-      await client.post('/auth/logout');
+      await client.post('/api/auth/logout');
     } finally {
       logout();
       window.location.href = '/login';

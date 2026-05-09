@@ -24,7 +24,7 @@ export default function TwoFactor() {
     setLoading(true);
 
     try {
-      const res = await client.post('/auth/2fa/verify', {
+      const res = await client.post('/api/auth/2fa/verify', {
         token: verifyCode,
       });
 
