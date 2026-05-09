@@ -3,6 +3,7 @@ require('dotenv').config();
 const app = require('./app');
 const logger = require('./utils/logger');
 const http = require('http');
+const { initJobs } = require('./jobs');
 
 // Get PORT from environment
 const PORT = process.env.PORT || 3001;
@@ -12,8 +13,16 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 const server = http.createServer(app);
 
 // Start server
-server.listen(PORT, () => {
+server.listen(PORT, async () => {
   logger.info(`Server running on port ${PORT} [${NODE_ENV}]`);
+
+  // Initialize cron jobs after server starts
+  try {
+    await initJobs();
+  } catch (error) {
+    logger.error('Failed to initialize jobs', { error: error.message });
+    process.exit(1);
+  }
 });
 
 // Handle SIGTERM signal for graceful shutdown
