@@ -1,0 +1,42 @@
+name: NeloTV_tv
+options:
+  bundleIdPrefix: tv.nelo
+  deploymentTarget:
+    tvOS: "16.0"
+  defaultConfig: Debug
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    TVOS_DEPLOYMENT_TARGET: 16.0
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    PRODUCT_BUNDLE_IDENTIFIER: tv.nelo.tvapp
+    INFOPLIST_FILE: NeloTV_tv/Resources/Info.plist
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "3"
+    ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_BITCODE: NO
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  NeloTV_tv:
+    type: application
+    platform: tvOS
+    sources:
+      - path: NeloTV_tv
+    resources:
+      - path: NeloTV_tv/Resources
+    info:
+      path: NeloTV_tv/Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: Nelo.tv
+    entitlements:
+      path: NeloTV_tv/NeloTV_tv.entitlements
