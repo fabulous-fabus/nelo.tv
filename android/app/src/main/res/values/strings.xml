@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nelo.tv</string>
+
+    <!-- Welcome -->
+    <string name="welcome_tagline">Votre TV. Partout.</string>
+    <string name="welcome_simple_title">Se connecter</string>
+    <string name="welcome_simple_subtitle">Via votre revendeur Nelo.tv</string>
+    <string name="welcome_libre_title">Mode Libre</string>
+    <string name="welcome_libre_subtitle">Ajouter un lien M3U</string>
+
+    <!-- Login Simple -->
+    <string name="login_username">Identifiant</string>
+    <string name="login_password">Mot de passe</string>
+    <string name="login_connect">Se connecter</string>
+    <string name="login_error_invalid">Identifiants incorrects</string>
+    <string name="login_error_network">Erreur réseau. Vérifiez votre connexion.</string>
+
+    <!-- Login Libre -->
+    <string name="libre_url_hint">https://votre-fournisseur.com/list.m3u</string>
+    <string name="libre_connect">Charger la liste</string>
+
+    <!-- Subscription -->
+    <string name="subscription_active">Actif</string>
+    <string name="subscription_expiring">Expire bientôt</string>
+    <string name="subscription_expired">Expiré</string>
+    <string name="subscription_days_left">%d jours restants</string>
+    <string name="subscription_expires_on">Expire le %s</string>
+    <string name="subscription_alert_template">Votre abonnement expire dans %d jours. Contactez votre revendeur.</string>
+
+    <!-- Player -->
+    <string name="player_loading">Chargement…</string>
+    <string name="player_error_stream">Flux indisponible. Nouvelle tentative…</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_subscription">Mon abonnement</string>
+    <string name="settings_profiles">Profils</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_logout">Déconnexion</string>
+
+    <!-- Legal -->
+    <string name="legal_disclaimer">Nelo.tv est un lecteur de flux multimédia. Nous ne fournissons, n\'hébergeons ni ne distribuons aucun contenu. Les flux sont fournis exclusivement par votre prestataire de service.</string>
+
+    <!-- Root detection -->
+    <string name="root_warning_title">Appareil modifié détecté</string>
+    <string name="root_warning_message">Votre appareil semble rooté. La sécurité de vos données ne peut être garantie.</string>
+    <string name="root_warning_continue">Continuer quand même</string>
+
+    <!-- Copy -->
+    <string name="copied">Copié !</string>
+</resources>
