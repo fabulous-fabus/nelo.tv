@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "competitors": {
+      "source": "ScaleBrick/founder-marketing-skills",
+      "sourceType": "github",
+      "skillPath": "skills/competitors/SKILL.md",
+      "computedHash": "761896f71ab2b0ecdf22752bc63fc9c1f2490d66390f53c811a0a9e64a6f0f2f"
+    },
+    "seo-geo": {
+      "source": "resciencelab/opc-skills",
+      "sourceType": "github",
+      "skillPath": "skills/seo-geo/SKILL.md",
+      "computedHash": "56f90ba46b36563bb5461feb8462aed9283e74dfc4cdac2a98c42c4bc86a95be"
+    }
+  }
+}
