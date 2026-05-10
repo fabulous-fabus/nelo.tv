@@ -4,6 +4,7 @@ const { securityMiddleware } = require('./middleware/security');
 const errorHandler = require('./middleware/errorHandler');
 const authRoutes = require('./routes/auth');
 const contentRoutes = require('./routes/content');
+const xtreamRoutes = require('./routes/xtream');
 
 // Create Express app
 const app = express();
@@ -24,6 +25,7 @@ app.use((req, res, next) => {
 // Routes
 app.use('/auth', authRoutes);
 app.use('/api', contentRoutes);
+app.use('/xtream', xtreamRoutes);
 
 // 404 Handler
 app.use((req, res) => {

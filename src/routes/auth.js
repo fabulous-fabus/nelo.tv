@@ -102,7 +102,7 @@ router.post('/login', bruteForce.prevent, async (req, res, next) => {
       access_token: accessToken,
       refresh_token: refreshToken,
       expires_at: expiresAt.toISOString(),
-      subscription_days: subscription.durationDays,
+      duration_days: subscription.durationDays,
       platform: platform || 'web',
     });
   } catch (error) {
@@ -239,6 +239,53 @@ router.post('/logout', async (req, res, next) => {
     });
   } catch (error) {
     logger.error(`Logout endpoint error: ${error.message}`);
+    return next(error);
+  }
+});
+
+/**
+ * GET /auth/token/check
+ * Validate access token and return subscription status.
+ * Called by iOS/tvOS/Android at app startup to skip login if token still valid.
+ */
+router.get('/token/check', async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return next(Errors.MISSING_TOKEN);
+    }
+    const token = authHeader.substring(7);
+
+    // Check blacklist first
+    const isBlacklisted = await CacheService.isTokenBlacklisted(token);
+    if (isBlacklisted) {
+      return next(Errors.TOKEN_REVOKED || new ApiError(401, 'TOKEN_REVOKED', 'Token has been revoked'));
+    }
+
+    const decoded = JwtService.verifyToken(token);
+    if (!decoded) {
+      return next(Errors.INVALID_TOKEN);
+    }
+
+    const user = await UserModel.findById(decoded.userId);
+    if (!user || !user.subscription) {
+      return next(Errors.INVALID_TOKEN);
+    }
+
+    const sub = user.subscription;
+    const now = new Date();
+    const expiresAt = new Date(sub.expirationDate);
+    const msLeft = expiresAt - now;
+    const daysRemaining = Math.max(0, Math.floor(msLeft / (1000 * 60 * 60 * 24)));
+
+    return res.status(200).json({
+      valid: sub.isActive && msLeft > 0,
+      days_remaining: daysRemaining,
+      expires_at: expiresAt.toISOString(),
+      duration_days: sub.durationDays,
+    });
+  } catch (error) {
+    logger.error(`Token check error: ${error.message}`);
     return next(error);
   }
 });
