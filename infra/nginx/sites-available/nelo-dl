@@ -1,0 +1,84 @@
+# -----------------------------------------------------------------------
+# dl.nelo.tv — APK distribution
+# -----------------------------------------------------------------------
+
+# HTTP → HTTPS redirect
+server {
+    listen 80;
+    listen [::]:80;
+    server_name dl.nelo.tv;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://dl.nelo.tv$request_uri;
+    }
+}
+
+# HTTPS
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name dl.nelo.tv;
+
+    ssl_certificate     /etc/letsencrypt/live/dl.nelo.tv/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/dl.nelo.tv/privkey.pem;
+    include snippets/ssl-params.conf;
+    include snippets/security-headers.conf;
+
+    access_log /var/log/nginx/apk-downloads.log main_ext;
+    error_log  /var/log/nginx/dl-error.log warn;
+
+    root /var/www/dl.nelo.tv;
+
+    # Override body limit for APK uploads (CI/CD push)
+    client_max_body_size 100m;
+
+    limit_conn conn_per_ip 5;
+    limit_req zone=dl_zone burst=3 nodelay;
+
+    # Block bad bots
+    if ($blocked_agent) { return 444; }
+
+    # Block TRACE
+    if ($request_method = TRACE) { return 444; }
+
+    # APK MIME type + force download
+    types {
+        application/vnd.android.package-archive apk;
+    }
+
+    # Directory listing disabled
+    autoindex off;
+
+    # APK files
+    location ~* \.apk$ {
+        expires 1h;
+        add_header Cache-Control "public, max-age=3600";
+        add_header Content-Disposition "attachment" always;
+        add_header X-Content-Type-Options "nosniff" always;
+
+        # Announce download size if known
+        # add_header Content-Length $content_length;
+
+        access_log /var/log/nginx/apk-downloads.log main_ext;
+    }
+
+    # Latest redirect helper — e.g. /latest → /nelo-tv-latest.apk
+    location = /latest {
+        return 302 /nelo-tv-latest.apk;
+    }
+
+    # Simple index page (optional)
+    location / {
+        index index.html;
+        try_files $uri $uri/ =404;
+    }
+
+    # Block everything else except GET
+    if ($request_method !~ ^(GET|HEAD)$) { return 444; }
+
+    location ~ /\. { deny all; }
+}

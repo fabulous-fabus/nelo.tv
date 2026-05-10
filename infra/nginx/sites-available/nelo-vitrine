@@ -1,0 +1,79 @@
+# -----------------------------------------------------------------------
+# nelo.tv — Static landing page
+# -----------------------------------------------------------------------
+
+# HTTP → HTTPS redirect
+server {
+    listen 80;
+    listen [::]:80;
+    server_name nelo.tv www.nelo.tv;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://nelo.tv$request_uri;
+    }
+}
+
+# www → apex redirect (HTTPS)
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.nelo.tv;
+
+    ssl_certificate     /etc/letsencrypt/live/nelo.tv/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/nelo.tv/privkey.pem;
+    include snippets/ssl-params.conf;
+
+    return 301 https://nelo.tv$request_uri;
+}
+
+# Main HTTPS
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name nelo.tv;
+
+    ssl_certificate     /etc/letsencrypt/live/nelo.tv/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/nelo.tv/privkey.pem;
+    include snippets/ssl-params.conf;
+    include snippets/security-headers.conf;
+
+    root /var/www/nelo.tv;
+    index index.html;
+
+    access_log /var/log/nginx/vitrine-access.log main_ext;
+    error_log  /var/log/nginx/vitrine-error.log warn;
+
+    limit_conn conn_per_ip 20;
+
+    # Block bad bots
+    if ($blocked_agent) { return 444; }
+
+    # Block scanners
+    location ~* \.(env|git|htaccess|htpasswd|sql|bak|log|ini|config)$ { return 444; }
+    location ~* /(wp-admin|wp-login|phpmyadmin|adminer|\.git|\.svn) { return 444; }
+    location = /xmlrpc.php { return 444; }
+
+    # Block unwanted methods
+    if ($request_method !~ ^(GET|HEAD|POST|OPTIONS)$) { return 444; }
+
+    # Static files
+    location / {
+        try_files $uri $uri/ /index.html;
+        expires 1h;
+        add_header Cache-Control "public, no-transform";
+    }
+
+    # Immutable assets (hashed filenames)
+    location ~* \.(js|css|woff2?|ttf|eot|svg|ico|png|jpg|webp|avif)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Deny hidden files
+    location ~ /\. { deny all; }
+}

@@ -1,0 +1,84 @@
+# -----------------------------------------------------------------------
+# app.nelo.tv — Back-office vendeur (Node.js :3001)
+# -----------------------------------------------------------------------
+
+upstream nelo_app {
+    server 127.0.0.1:3001;
+    keepalive 32;
+}
+
+# HTTP → HTTPS redirect
+server {
+    listen 80;
+    listen [::]:80;
+    server_name app.nelo.tv;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://app.nelo.tv$request_uri;
+    }
+}
+
+# HTTPS
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name app.nelo.tv;
+
+    ssl_certificate     /etc/letsencrypt/live/app.nelo.tv/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/app.nelo.tv/privkey.pem;
+    include snippets/ssl-params.conf;
+    include snippets/security-headers.conf;
+
+    access_log /var/log/nginx/app-access.log main_ext;
+    error_log  /var/log/nginx/app-error.log warn;
+
+    limit_conn conn_per_ip 20;
+    limit_req zone=app_zone burst=10 nodelay;
+
+    # Block bad bots
+    if ($blocked_agent) { return 444; }
+
+    # Block scanners
+    location ~* \.(env|git|htaccess|htpasswd|sql|bak|log)$ { return 444; }
+    location ~* /(wp-admin|wp-login|phpmyadmin|\.git) { return 444; }
+
+    # Block TRACE
+    if ($request_method = TRACE) { return 444; }
+
+    # Static assets served directly (Vite build output)
+    location /assets/ {
+        root /var/www/nelo-app;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # API proxy path (backend)
+    location /api/ {
+        proxy_pass         http://nelo_app;
+        proxy_http_version 1.1;
+        proxy_set_header   Connection "";
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 10s;
+        proxy_send_timeout    30s;
+        proxy_read_timeout    60s;
+        proxy_hide_header X-Powered-By;
+    }
+
+    # Frontend SPA catch-all
+    location / {
+        root /var/www/nelo-app;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+        expires 1h;
+    }
+
+    location ~ /\. { deny all; }
+}
